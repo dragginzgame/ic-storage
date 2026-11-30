@@ -4,7 +4,7 @@ Two private packages exercise the current public library:
 
 - `storage-canister`: 4,096 named allocations; owned B-tree maps for rows and index entries, plus a Cell over
   checked Storage leases. Ordinary init/post-upgrade rebuild transient owners.
-- `storage-tests`: Testkit 0.110 installed tests for heap-replacing upgrades,
+- `storage-tests`: Testkit 0.111 installed tests for heap-replacing upgrades,
   failed post-upgrade rollback, query-write isolation, multi-root mutation and
   growth rollback, deletion and subsequent reuse.
 

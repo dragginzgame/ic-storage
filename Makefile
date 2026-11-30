@@ -13,7 +13,7 @@ PRODUCT := -p ic-storage --locked
 QUAL_MANIFEST ?= qualification/Cargo.toml
 QUAL_TARGET_DIR ?= target/qualification
 QUAL := --manifest-path "$(QUAL_MANIFEST)" --target-dir "$(QUAL_TARGET_DIR)" --locked
-SERVER_TOOL := bash vendor/toko-tooling/scripts/dev/install-rust-tools.sh --consumer "$(CURDIR)" --package ic-testkit --version 0.110.0 --bin ic-testkit-server --profile release --features cli
+SERVER_TOOL := bash vendor/toko-tooling/scripts/dev/install-rust-tools.sh --consumer "$(CURDIR)" --package ic-testkit --version 0.111.0 --bin ic-testkit-server --profile release --features cli
 SERVER_DIRECTORY := $(CURDIR)/.tools/testkit-server
 
 .PHONY: help check lint test doc-check ci deps-check deps-pins deps-boundaries storage-build storage-setup storage-installed-test qualification-lint

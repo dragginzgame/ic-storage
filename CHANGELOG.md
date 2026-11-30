@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.80.7] - 2026-11-30
+
+- Update ic-platform-runtime to 0.23.29 and Toko Tooling to 0.47.0.
+- Run installed qualification with ic-testkit 0.111.0.
+
 ## [0.80.6] - 2026-11-25
 
 - Resolve each allocation ID once per lease read or write, including requests that cross extents.

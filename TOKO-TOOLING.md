@@ -30,9 +30,8 @@ the adoption statement to a consumer's `AGENTS.md`, classify existing rules:
 | Explicit defaults | Keep a different choice only where the owning rule explicitly allows it; a prohibition is not a default. |
 | Conflicts requiring an exception | Record the exact rule, affected repository/workflow, reason and maintainer approval in the local overlay before claiming adoption. Existing practice alone is not approval. |
 
-For example, an existing Python workflow needs a scoped exception to the Python
-tooling prohibition. A consumer-specific test command is ordinarily a local
-choice; it must still supply the required validation evidence. Installing the
+For example, consumers choose their test commands and tooling languages. Each
+test command must still supply the required validation evidence. Installing the
 crate or vendoring this file grants no exception and does not activate audits.
 
 - Apply the repository's reviewed snapshot or revision-bound baseline, never a
@@ -85,6 +84,13 @@ directory. Only `TOKO-TOOLING.md`, `LICENSE.md` and `CONTRIBUTING.md` are instal
 at root; `.toko-tooling.snapshot` remains the root ownership receipt. Do not put
 consumer edits in the vendor tree. Product scripts, Makefiles, CI workflows,
 release policies and `AGENTS.md` remain consumer-owned outside it.
+
+When a repository offers a public Make target to install a product CLI, name
+the target after the executable: `make db`, `make canic` or `make blob`, for
+example. The target installs the executable for subsequent use from the shell.
+Use that spelling in help, setup instructions and callers that need the public
+install. When renaming a target, update its callers and remove the old
+`install-<binary>` alias. Each repository owns its install recipe and destination.
 
 Select only used executable entrypoints. Release and publication are explicit
 selections, not companions of the default Make interface. Reference documentation
@@ -209,6 +215,15 @@ response and existing records; do not create a parallel tracker, mandatory repor
 file or separate review framework.
 
 ## Validation and evidence
+
+- When an agent runs a verbose build, test or benchmark, capture stdout and
+  stderr in a task-specific log and check the command's own exit status. Reuse
+  the command's existing log when available. Otherwise use an ignored local
+  directory such as `target/logs/`. Short command results can stay inline.
+- Scope searches, diffs and file reads to the question. When full output is
+  needed, save it locally and inspect focused excerpts. For progress checks,
+  show only new relevant lines. Report the outcome, key measurements or first
+  actionable error, and the log path when one was used.
 
 - The caller owns Cargo’s network mode. Use `--locked` to preserve dependency
   selection. Repository commands, CI jobs, release stages and fixtures must
@@ -382,8 +397,10 @@ This section supersedes older linked guidance permitting new maintained imports.
 
 ## Canonical licence and contribution policy
 
-- Use only the Toko Studios Network Licence when granting a public licence for
-  first-party code. Repositories granting that licence keep one root `LICENSE.md`
+- Use the Toko Studios Network Licence when granting a public licence for
+  first-party code, with one exception: `dragginzgame/ic-wire` may offer its
+  first-party code under the Apache License 2.0 to support wider reuse.
+  Repositories granting the Toko licence keep one root `LICENSE.md`
   and one root `CONTRIBUTING.md`, byte-identical to
   the canonical files in its reviewed Toko Tooling release. Adopt updates from
   that master deliberately; do not customise the copies or fetch moving `main`
@@ -396,7 +413,7 @@ This section supersedes older linked guidance permitting new maintained imports.
   publication flags alone do not determine licence coverage or confidentiality.
 - Toko Tooling keeps issued historical versions unchanged under `licenses/`
   to identify earlier grants. Only the root licence applies to newly designated
-  material. Consumers select the root licence from their reviewed release.
+  material. Consumers using the Toko licence select it from their reviewed release.
 - Apart from that producer archive, do not retain nested licence files, alternate licences, `licenses/` trees or
   duplicate contribution policies in tracked source, including vendored tooling
   snapshots. Package metadata points to the root licence; a standalone package
@@ -599,10 +616,11 @@ bytes as well. Reuse the existing artifact build and the
 Toko Tooling owns optimization selection and evidence rules; IC Tooling's
 `ic-build` owns reusable build/optimizer mechanics, recommended recipes and their
 qualification evidence. Consumers select qualified recipes against their product
-budgets. Wasm size comparisons report both the complete uncompressed module and
-its code-section size. Gzip/compressed size is not a Wasm size metric and must not
-appear in those summaries unless transport/compression measurement is explicitly
-requested. Read the [Wasm optimization contract](https://github.com/dragginzgame/toko-tooling/blob/a716b501274678a8ebf163ef576bbb549e974acd/rules/engineering-details.md#wasm-optimization)
+budgets. **Measure and report Wasm size on the final uncompressed module.**
+Report total bytes and code-section bytes. Calculate headroom using the bytes
+covered by the limit. Gzip is for upload only. Omit gzip sizes and deltas from
+Wasm audits, benchmarks, release notes, progress updates and final reports,
+even when the build prints them. Read the [Wasm optimization contract](https://github.com/dragginzgame/toko-tooling/blob/a716b501274678a8ebf163ef576bbb549e974acd/rules/engineering-details.md#wasm-optimization)
 before comparing Wasm sizes or changing deployment profiles, optimizer settings
 or performance matrices.
 
@@ -1103,12 +1121,22 @@ not enable those conversions. npm SDK Core uses
 adapters own their matching integration stacks and must not impose consumer
 framework dependencies on core development. Follow the
 [core and integration graph boundary](https://github.com/dragginzgame/toko-tooling/blob/a716b501274678a8ebf163ef576bbb549e974acd/rules/rust-workspaces.md#core-and-integration-graph-boundary).
-Do not add Python tooling. Read the applicable
-[workspace/tooling contracts](https://github.com/dragginzgame/toko-tooling/blob/a716b501274678a8ebf163ef576bbb549e974acd/rules/engineering-details.md#rust-workspaces-and-portable-tooling)
+Each repository chooses its tooling languages under this baseline. Prefer languages
+and tools already used there. Choose another, including Python, when it makes the
+workflow simpler to implement, review or operate. Document new prerequisites
+alongside the command that needs them and keep the repository’s usual entry point
+where one exists.
+
+Read the applicable
+[workspace/tooling contracts](https://github.com/dragginzgame/toko-tooling/blob/9308f8ef79d4047ecbc7f96f4cb42f0d28f57c9c/rules/engineering-details.md#rust-workspaces-and-portable-tooling)
 for manifests, dependencies, hooks, installers or shared snapshots, and the
 [Rust hygiene guide](https://github.com/dragginzgame/toko-tooling/blob/3846fcb68e52a00c4a5ee5376c3e4ab8ac1f80af/docs/principles/rust-code-hygiene.md) for Rust implementation.
 
 ## Host support
+
+Workflows that run ICP CLI require a stable `icp` 1.9.0 or newer. Qualify them
+on Linux x86-64 and Apple Silicon. Apple Silicon is the supported macOS
+architecture across the fleet. Managed installations use the exact archive in the selected catalog.
 
 All packages support their applicable workflows on macOS. Read the [host contract](https://github.com/dragginzgame/toko-tooling/blob/a716b501274678a8ebf163ef576bbb549e974acd/rules/engineering-details.md#host-support)
 when changing platform behavior or CI. Routine CI cancels superseded runs while
