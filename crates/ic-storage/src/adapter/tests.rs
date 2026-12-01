@@ -77,7 +77,7 @@ fn foreign_map_load_and_creation_never_reset_bytes() {
     let host = runtime(backing.clone());
     let memory = lease(&host, "app.map.v1");
     memory.grow(1).unwrap();
-    memory.write(0, b"BTR\x02");
+    memory.write(0, b"ICMAP003");
     drop(memory);
     let before = backing.borrow().clone();
     assert!(
@@ -276,43 +276,23 @@ fn invalid_map_options_leave_existing_storage_intact() {
 
 #[cfg(panic = "unwind")]
 #[test]
-fn previous_and_future_map_headers_are_refused_without_writes() {
-    // An empty ICMAP003 map with bounded, fixed-width u64 keys and values.
-    let mut payload = Vec::new();
-    payload.extend_from_slice(&0_u64.to_le_bytes());
-    payload.extend_from_slice(&record::HEADER_BYTES.to_le_bytes());
-    payload.extend_from_slice(&[0; 9]); // absent root
-    for _ in 0..2 {
-        payload.push(2);
-        payload.extend_from_slice(&8_u32.to_le_bytes());
-    }
-    payload.extend_from_slice(&[0; 32 * 9]); // empty free lists
+fn map_with_incompatible_codec_bounds_is_refused_without_writes() {
     let backing = VectorMemory::default();
     let host = runtime(backing.clone());
-    let memory = lease(&host, "app.map.v1");
-    memory.grow(1).unwrap();
-    drop(memory);
-    let options = [0, 4, 1, 1];
-    let configured = [options.as_slice(), &payload].concat();
-    let images = [
-        record::encode_payload(*b"ICMAP003", &payload).unwrap(),
-        record::encode_payload(*b"ICMAP003", &[payload.as_slice(), &options].concat()).unwrap(),
-        record::encode_payload(*b"ICMAP004", &configured).unwrap(),
-        record::encode_payload(*b"ICPMAP002", &configured).unwrap(),
-    ];
-    for bytes in images {
-        let memory = lease(&host, "app.map.v1");
-        memory.write(0, &bytes);
-        drop(memory);
-        let before = backing.borrow().clone();
-        assert!(
-            std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-                StableBTreeMap::<u64, u64, VectorMemory>::load(lease(&host, "app.map.v1"))
-            }))
-            .is_err()
-        );
-        assert_eq!(*backing.borrow(), before);
-    }
+    let mut map = StableBTreeMap::<u64, u64, _>::create(lease(&host, "app.map.v1"));
+    map.insert(1, 2);
+    drop(map);
+
+    let before = backing.borrow().clone();
+    assert!(
+        std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+            StableBTreeMap::<u64, u32, _>::load(lease(&host, "app.map.v1"))
+        }))
+        .is_err()
+    );
+    assert_eq!(*backing.borrow(), before);
+    let map = StableBTreeMap::<u64, u64, _>::load(lease(&host, "app.map.v1"));
+    assert_eq!(map.get(&1), Some(2));
 }
 
 #[test]

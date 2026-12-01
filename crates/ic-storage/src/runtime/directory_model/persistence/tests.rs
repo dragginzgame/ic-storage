@@ -213,7 +213,11 @@ fn foreign_backing_stale_candidates_and_metadata_aliases_refuse() {
     root.digest = digest(&bytes);
     memory.write(root.start * PAGE, &bytes);
     memory.write(0, &root.encode());
-    assert!(Store::open(memory, StorageConfig::default()).is_err());
+    let before = memory.bytes.borrow().clone();
+    let writes = memory.writes.get();
+    assert!(Store::open(memory.clone(), StorageConfig::default()).is_err());
+    assert_eq!(*memory.bytes.borrow(), before);
+    assert_eq!(memory.writes.get(), writes);
 }
 
 #[test]

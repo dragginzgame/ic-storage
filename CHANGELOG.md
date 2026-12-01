@@ -1,9 +1,15 @@
 # Changelog
 
-## [0.80.7] - 2026-11-30
+## [0.80.7] - 2026-12-01
 
-- Update ic-platform-runtime to 0.23.29 and Toko Tooling to 0.47.0.
+### 🛠️ Tooling
+
+- Update ic-platform-runtime and adopt Toko Tooling 0.47.1.
+
+### 🧪 Testing
+
 - Run installed qualification with ic-testkit 0.111.0.
+- Consolidate foreign header fixtures and verify that rejected layouts leave backing bytes intact. [#16 Consolidate historical directory and map header rejection fixtures](https://github.com/dragginzgame/ic-storage/issues/16)
 
 ## [0.80.6] - 2026-11-25
 
