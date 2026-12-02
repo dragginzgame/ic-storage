@@ -28,7 +28,7 @@ checksum = "3bb4311fae29e97e578c1fe0fc48736f1a0439b62b2eda15ef4af16db6f8b96b"
 
 [[package]]
 name = "ic-storage"
-version = "0.80.7"
+version = "0.80.8"
 dependencies = [
  "ic-platform-runtime",
  "serde",
@@ -178,9 +178,9 @@ dependencies = [
 
 [[package]]
 name = "toko-tooling"
-version = "0.47.1"
+version = "0.47.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1d615d80abcb92b5221580b1d51736505b05c51c13efafaaaf2e0922bfc0eae1"
+checksum = "b8dcc39cae39b49b29aacb7498f32d7b004b0b1aea97e1763f27be9b46e1a968"
 
 [[package]]
 name = "toml"

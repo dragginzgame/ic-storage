@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.80.8] - 2026-12-02
+
+### 🛠️ Tooling
+
+- Adopt Toko Tooling 0.47.3.
+
+### 🧪 Testing
+
+- Share the read-path fixture through ordinary Rust modules and move B-tree reader tests into their own module. [#18 Give read-path probes ordinary modules and separate tree-reader tests](https://github.com/dragginzgame/ic-storage/issues/18)
+
 ## [0.80.7] - 2026-12-01
 
 ### 🛠️ Tooling

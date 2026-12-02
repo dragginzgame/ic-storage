@@ -1,9 +1,9 @@
 # Toko Tooling snapshot v1
-# version	0.47.1
+# version	0.47.3
 # layout	vendor
 format	1
 source	https://crates.io/crates/toko-tooling
-revision	1d615d80abcb92b5221580b1d51736505b05c51c13efafaaaf2e0922bfc0eae1
+revision	b8dcc39cae39b49b29aacb7498f32d7b004b0b1aea97e1763f27be9b46e1a968
 # entrypoint	TOKO-TOOLING.md
 # entrypoint	LICENSE.md
 # entrypoint	CONTRIBUTING.md
@@ -17,7 +17,7 @@ revision	1d615d80abcb92b5221580b1d51736505b05c51c13efafaaaf2e0922bfc0eae1
 # entrypoint	vendor/toko-tooling/scripts/ci/prepare-common-tools.sh
 # entrypoint	vendor/toko-tooling/make/cargo-publication.mk
 # entrypoint	vendor/toko-tooling/scripts/ci/SetupDiagnostics.pm
-file	f6d3baa141bd64a484f76631d1ea9389dcfba90dd5800958cb23490d2ca5b1ac	-	TOKO-TOOLING.md
+file	8bb71b040f46c92f5b9bba61ea534ec42fd210663cd53162727b368cc9da522d	-	TOKO-TOOLING.md
 file	63d84bafd72c8e09a4f63e53f3da8b90c59c240e95a7e6cf2804f65fa2fceab2	-	LICENSE.md
 file	0ae38d62c728fb06f1a2dd2325f99f2277bfdb0cd48ac6df49d4120c0bfe88bd	-	CONTRIBUTING.md
 file	e5be6f538ee619be119aef9b3fca9d156f35c08732d9775e4e2efd698db8cbd7	-	vendor/toko-tooling/make/consumer.mk
@@ -46,7 +46,7 @@ file	d459325be4a47909f1049a7c575c25bacffef02c4739633bd4652470d189960a	-	vendor/t
 file	51e654a5a417230f34265fd6476e87d3902af4537049eeca0f7ef41d3ff5a5d7	-	vendor/toko-tooling/scripts/dev/host-platform.sh
 file	7fcd9fe3dba8dac6c2826c9fe6de94744e801e4f10b68885f61f09e6c74df5b8	-	vendor/toko-tooling/ci/tool-versions.env
 file	3e3510f6cf5b8a576f0d5b0fc9e9540417fd8e0e1baa8f35faf8f0882c93d640	-	vendor/toko-tooling/scripts/ci/read-cargo-workspace-rust-version.sh
-file	757ce0c6d283271aaf6d3d91a7c407b8de28a0d21a8b731315ac36273cc2842c	-	vendor/toko-tooling/scripts/ci/cargo-publication-adapter.sh
+file	3e702d8f3a863273ba22fb0796de3188bad8aa19261b033ad90d2b4082ad499d	-	vendor/toko-tooling/scripts/ci/cargo-publication-adapter.sh
 file	0e8e5f0eaa605ea97713595d568f420f051458f269eef287bb4756c9592eb387	-	vendor/toko-tooling/scripts/ci/check-tooling-prerequisites.sh
 file	1496e60b7e4058261a223e091fd747bc0124ec061eefcd039f12747b92c617b2	-	vendor/toko-tooling/scripts/dev/tooling-lock.pl
 file	5bb62496317accb40a1bf875dc96c15f47de6b10c2f272bc924f44adf16d0018	-	vendor/toko-tooling/scripts/distribution/registry-package.pl

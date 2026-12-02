@@ -1,9 +1,8 @@
 //! Compare a one-key probe after consuming the same page on the same installed map.
-#[path = "../examples/read_paths.rs"]
-mod fixture;
+mod read_path_fixture;
 
-use fixture::{HEAP, MAP, NODES, VALUES, args};
 use ic_platform_runtime::raw as ic0;
+use read_path_fixture::{HEAP, MAP, NODES, VALUES, args};
 use std::ops::Bound::{Excluded, Included};
 
 #[expect(unsafe_code, reason = "IC qualification endpoint")]
