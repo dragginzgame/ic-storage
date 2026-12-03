@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.80.10] - 2026-12-03
+
+### 🛠️ Tooling
+
+- Adopt Toko Tooling 0.47.5 and refresh the qualification lockfile.
+
 ## [0.80.9] - 2026-12-03
 
 ### 🛠️ Tooling

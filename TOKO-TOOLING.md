@@ -1190,6 +1190,10 @@ supplying owner. Do not create a waiting issue in every consumer; separate
 consumer issues need distinct actionable work. Apply the
 [dependency finding rule](https://github.com/dragginzgame/toko-tooling/blob/a716b501274678a8ebf163ef576bbb549e974acd/rules/engineering-details.md#shared-dependency-findings).
 
+When a user asks to see, review or fix issues, default to issues assigned to their
+GitHub login when it can be identified locally. An explicit issue number, assignee
+or request for a broader list takes precedence.
+
 Use owning GitHub issues for follow-up; no parallel local trackers. CI/issue
 maintenance and scheduled work run only when activated. Read [feedback details](https://github.com/dragginzgame/toko-tooling/blob/a716b501274678a8ebf163ef576bbb549e974acd/rules/engineering-details.md#feedback-and-handoff)
 when reporting findings across repositories or maintaining issues.
