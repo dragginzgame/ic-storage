@@ -28,7 +28,7 @@ checksum = "3bb4311fae29e97e578c1fe0fc48736f1a0439b62b2eda15ef4af16db6f8b96b"
 
 [[package]]
 name = "ic-storage"
-version = "0.80.8"
+version = "0.80.9"
 dependencies = [
  "ic-platform-runtime",
  "serde",

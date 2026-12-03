@@ -41,7 +41,7 @@ deps-pins:
 	+bash "$(TOKO_TOOLING_ROOT)/scripts/ci/check-dependency-pins.sh" --consumer "$(CURDIR)" --cargo-inheritance
 deps-boundaries:
 	+perl "$(TOKO_TOOLING_ROOT)/scripts/ci/check-cargo-graph.pl" --consumer "$(CURDIR)" --package ic-storage --target all --forbid ic-stable-structures
-	+perl "$(TOKO_TOOLING_ROOT)/scripts/ci/check-cargo-graph.pl" --consumer "$(CURDIR)" --package ic-storage --target wasm32-unknown-unknown --forbid ic-stable-structures --require ic-platform-runtime=1 --forbid ic-wire --forbid ic-memory --forbid ic-storage-derive --forbid ic-storage-m0 --forbid toko-tooling
+	+perl "$(TOKO_TOOLING_ROOT)/scripts/ci/check-cargo-graph.pl" --consumer "$(CURDIR)" --package ic-storage --target wasm32-unknown-unknown --forbid ic-stable-structures --require ic-platform-runtime=1 --forbid ic-wire --forbid toko-tooling
 	+perl "$(TOKO_TOOLING_ROOT)/scripts/ci/check-cargo-graph.pl" --consumer "$(CURDIR)/qualification" --package storage-canister --target wasm32-unknown-unknown --forbid ic-stable-structures
 
 storage-build:

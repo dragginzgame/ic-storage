@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.80.9] - 2026-12-03
+
+### 🛠️ Tooling
+
+- Remove the retired package-name bans from the Wasm dependency check. [#17 Remove the anti-resurrection dependency bans for retired package names](https://github.com/dragginzgame/ic-storage/issues/17)
+
 ## [0.80.8] - 2026-12-02
 
 ### 🛠️ Tooling
