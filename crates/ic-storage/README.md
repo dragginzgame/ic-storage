@@ -37,11 +37,9 @@ applications must not bypass the runtime's custody checks. Ordinary errors are
 not transactions; installed IC traps roll back the message. Native writes are
 not atomic.
 
-The current B-tree uses `ICPMAP001` and the Cell uses `STORCELL` version 1.
-Both require fresh allocations when moving from 0.79. Loading an old map or cell
-refuses its framing before writing. The new V1 allocation directory requires fresh backing. To retain records, export them with the previous reader and import them into
-a fresh V1 backing before switching applications. Previous `ICMAP003` and
-`ICMAP004` headers are refused on load.
+The V1 directory uses `ICPROOT1` and `ICPDIR01`. The B-tree uses `ICPMAP001`
+and the Cell uses `STORCELL` version 1. To retain data from an unsupported
+format, export it with the previous reader and import it into fresh backing.
 
 ### Per-map allocation options
 
@@ -62,7 +60,8 @@ fn create_chunks<M: Memory>(lease: RuntimeMemory<M>) -> StableBTreeMap<[u8; 32],
 }
 ```
 
-`node_target_bytes` controls the initial node reservation (default 1,024).
+`node_target_bytes` sets the reservation target (default 1,024). Bounded codecs
+can use a smaller reservation.
 `allocation_unit_bytes` controls the minimum block size for nodes and external
 values (default 256). Both accept 256 through 65,535 bytes. Each allocation has
 its own settings. Call `load(lease)` after upgrade and `options()` to inspect

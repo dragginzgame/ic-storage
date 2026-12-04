@@ -9,9 +9,8 @@ One crate for named stable-memory allocations with an owned B-tree and Cell on t
 - Ordinary stable-memory persistence on stable Rust 1.100.0.
 
 See the [crate API and example](crates/ic-storage/README.md),
-[design](docs/DESIGN.md) and [allocation contract](docs/ALLOCATION.md).
-Version 0.78 uses a Storage-owned directory format. Use fresh backing or
-explicitly export older data with its previous owner before migration.
+[design and format compatibility](docs/DESIGN.md), and
+[allocation contract](docs/ALLOCATION.md).
 
 ## Development
 
@@ -27,22 +26,18 @@ Common tools live under `.tools/host/bin` and `.tools/rust/common/bin`;
 | `make fmt-check` | Product and qualification formatting |
 | `make storage-setup` | Explicit installed-test server preparation |
 | `make storage-installed-test` | Actual IC upgrade, query isolation and trapped-write rollback |
-| `make ci` | Aggregate formatting, dependencies, host tests, docs and host/Wasm lint |
+| `make ci` | Formatting, dependency checks, host tests, docs, and product and qualification lint |
 
-Shared setup/formatting/tool identity mechanics belong to Toko Tooling. Product
-commands select the library and qualification workspace; CI calls the same commands.
-Cargo checks use the lockfile and inherit the caller’s network settings. With dependencies cached,
-run `CARGO_NET_OFFLINE=true make ci` to opt into offline verification.
+GitHub CI runs `make ci` and the installed test separately. Cargo checks use
+the lockfile and inherit the caller’s network settings. See the
+[qualification guide](qualification/README.md) for benchmark targets.
 
 ## Publication
 
-For an authorized release from a clean release commit, run `make publish` once.
-It runs product lint, dependency and formatting checks, host tests, docs,
-qualification lint, and the installed upgrade and rollback test before Cargo
-verifies the archive and uploads `ic-storage` to crates.io. Prepare the installed
-test server with `make storage-setup` if needed. Use `make ci` for development
-and CI; running it immediately before publication repeats those checks.
+For an authorized deployment, push the prepared version to GitHub first. From
+the same clean release commit, run `make publish` to run the full release gate,
+including the installed upgrade and rollback tests, and publish `ic-storage`
+to crates.io. Prepare the local server with `make storage-setup` if needed.
 
-For an optional preflight, `make publish-check` runs product host and Wasm lint
-and Cargo's registry dry run. A later upload always runs its full qualification.
-Both commands record attempt evidence under `target/publication/`.
+`make publish-check` runs product host and Wasm lint and Cargo's publication
+dry run. Both publication targets record evidence under `target/publication/`.

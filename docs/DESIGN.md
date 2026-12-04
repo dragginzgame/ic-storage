@@ -1,49 +1,42 @@
 # Named stable storage
 
-Selected 25 November 2026: retain the named allocation architecture and ship two
-owned collection engines, a B-tree and a Cell, in the `ic-storage` library.
+The `ic-storage` crate owns named stable-memory allocations, a degree-six
+B-tree, and a Cell. Hosts declare canonical `StableKey` names under namespace
+grants and open exclusive, non-cloneable `RuntimeMemory` leases. See the
+[allocation contract](ALLOCATION.md) for admission, custody, and directory layout.
 
-Applications declare canonical `StableKey` names under host-issued namespace
-grants. Bootstrap validates the declarations and durably binds names to opaque
-u64 allocation IDs. Defaults admit 4,096 allocations; names are at most 128 bytes.
-The host opens an exclusive, non-cloneable `RuntimeMemory` lease for each store.
-The lease implements the Storage `Memory` contract, translating logical offsets
-through the allocation's disjoint stable-memory extents.
+## Collection layout
 
-The map uses the independently implemented 0.67.0 degree-six B-tree with
-bottom-up splits, underflow repair, inline values and separate large-value
-records. Node allocations target 1 KiB when either codec is unbounded. When
-both codecs are bounded, the target is three quarters of the maximum encoded
-node size, capped at 1 KiB of initial reservation. The allocator rounds up to
-a power-of-two block of at least 256 bytes and grows to fit the actual frame.
-Each map can override its node target and allocation unit at creation. Its
-allocator doubles the unit for successive block classes and uses the same unit
-for splitting and reuse. Every checksummed root starts its payload with the node target
-and allocation unit. Readers validate both before admitting any pointers.
-External value records are sized independently. The `ICPMAP001` header records codec bounds, root, length and free
-lists. Bulk deletion stages at most 32 requested keys at a time, shares writes
-to affected nodes and publishes the root after the node writes. Cell uses the
-0.74.1 owned `STORCELL` envelope and caches its decoded value under the lease.
-Applications implement Storage's `Storable` and own their schemas.
+The B-tree uses bottom-up splits, underflow repair, and separate records for
+large values. Its `ICPMAP001` header records codec bounds, allocation options,
+the root pointer, entry count, and free lists. Bulk deletion stages up to
+32 requested keys per batch and publishes the root after node writes.
 
-Ordinary updates operate on stable bytes. After a normal heap-replacing upgrade,
-the host reconstructs the runtime, repeats declarations/admission and loads each
-collection. There is no whole-table serialization in pre-upgrade. Full directory
-validation happens at checked allocation boundaries, not on every collection read.
-Growth commits directory metadata; 0.64's bounded directory snapshots and lack
-of application-extent reclamation remain limitations to measure and improve
-within this architecture. We do not rewrite collection engines to address them.
+The default node reservation target is 1 KiB. When both codecs are bounded,
+the reservation uses three quarters of the maximum encoded node size, capped
+at the configured target. The allocator rounds up to a block class and grows
+to fit the actual frame. Block classes double from the configured allocation
+unit, which defaults to 256 bytes. The target and unit are set when the map is
+created and recovered on reopen. The Cell uses the `STORCELL` version 1
+envelope and caches its decoded value under the lease. Applications implement
+Storage's `Storable` and own their schemas.
 
-Unknown backing and foreign collections refuse without initialization. Creation
-requires an empty lease; reset is an explicit destructive API. Ordinary returned
-errors do not roll back prior writes. Native backing is not transactional; IC
-traps roll back the complete message, including directory growth and collection
-writes. Installed qualification must establish those lifecycle properties.
+## Upgrades and compatibility
 
-The V1 directory refuses the former ICROOTS2 / ICDIRS02 format. It uses `ICPROOT1` / `ICPDIR01` and a bounded binary layout owned by Storage.
-It rejects 0.77.0 directories (`ICROOTS1` / `ICDIRS01`) before writing. It deliberately refuses earlier directories, including 0.64's
-`ICROOTR1` / `ICDIRR01`. The 0.79 map and
-Cell payloads are refused. Collection creation requires fresh allocations.
+After a heap-replacing upgrade, reconstruct the runtime, bootstrap declarations
+and grants, then load the existing collections. Records stay in stable memory
+across upgrades. Applications do not need a whole-heap save/load pass.
 
-Source provenance and original grants are recorded in [SOURCES.md](SOURCES.md).
-Only `ic-storage` is publishable. Qualification is an independent private workspace.
+The V1 directory uses `ICPROOT1` and `ICPDIR01`. It refuses foreign or corrupt
+directories before writing. Collection loaders also refuse incompatible
+framing. To retain data from an unsupported format, export it with the previous
+reader and import into fresh backing through an application-owned migration.
+Collection creation requires a zero-page lease. Reset explicitly replaces a
+collection and requires a host decision.
+
+Native writes are not transactional. IC traps roll back the complete message,
+including collection writes and directory growth. The
+[installed tests](../qualification/README.md) exercise IC upgrades and rollback.
+
+[Source provenance and original grants](../crates/ic-storage/SOURCES.md) ship
+with the crate.

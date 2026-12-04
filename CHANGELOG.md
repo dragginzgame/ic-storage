@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.80.11] - 2026-12-04
+
+### 🛠️ Tooling
+
+- Refresh the Toko Tooling snapshot to 0.47.7.
+- Clarify supported upgrade and qualification workflows and label historical benchmark results.
+
 ## [0.80.10] - 2026-12-03
 
 ### 🛠️ Tooling

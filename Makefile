@@ -18,7 +18,7 @@ SERVER_DIRECTORY := $(CURDIR)/.tools/testkit-server
 
 .PHONY: help check lint test doc-check ci deps-check deps-pins deps-boundaries storage-build storage-setup storage-installed-test qualification-lint
 help:
-	@printf '%s\n' 'make test                    Host allocation/collection and ownership tests' 'make lint                    Product host/Wasm Clippy' 'make storage-setup           Explicit Testkit server setup' 'make storage-installed-test  Installed upgrade and rollback tests' 'make storage-compare-release  Compare all installed Storage benchmarks with BENCHMARK_BASE' 'make ci                      Aggregate local CI checks'
+	@printf '%s\n' 'make test                    Host allocation/collection and ownership tests' 'make lint                    Product host/Wasm Clippy' 'make storage-setup           Explicit Testkit server setup' 'make storage-installed-test  Installed upgrade and rollback tests' 'make storage-compare-release  Compare engine, read-path and lifecycle suites with BENCHMARK_BASE' 'make ci                      Aggregate local CI checks'
 
 check lint test doc-check deps-check deps-pins deps-boundaries storage-build storage-installed-test qualification-lint: | toko-execution-check
 check:

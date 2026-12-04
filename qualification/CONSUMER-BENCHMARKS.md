@@ -98,15 +98,14 @@ writes, but the same 781,125 bytes written. Encoding and persisting the bounded
 ledger still occurs on each successful mutation. The measurement covers the
 control service, excluding provider transfers and the public Wire endpoints.
 
-## Release and verification scope
+## Verification scope of the historical comparison
 
 The owned format requires fresh allocations or a separately implemented and
 verified migration. A direct upgrade of the 0.78.9-backed Wasm Store with an
 upload in progress trapped in candidate post-upgrade. The test checked the
 entire stable image byte-for-byte and resumed the predecessor with its original
-upload status. A crate release also requires updating these consumers’ 0.78
-dependency requirements. Production deployments and application data were
-untouched.
+upload status. The consumer builds used the dependency versions recorded for each fixture.
+Production deployments and application data were untouched.
 
 Tests used Rust 1.100.0 release Wasm on a local PocketIC server. Each engine
 used separate fresh installs. Store, Auth, Blob, and the DB bulk and ordered
@@ -152,9 +151,9 @@ above was less than 0.04%.
 
 ## V1 sibling compatibility check
 
-The Toko Tooling 0.46.4 working tree supplies V1 Cell and B-tree storage for
-the four direct consumers on fresh backing. Canic's sharding registry also
-requires a three-component record codec. Storage now supports that row, and a
+The Storage candidate, built with Toko Tooling 0.46.4, supplied V1 Cell and
+B-tree storage for the four direct consumers on fresh backing. Canic's
+sharding registry required a three-component record codec. A
 regression test inserts and reopens the actual
 `(u32, [u8; 32], [u8; 30])` value under a 32-byte key.
 
@@ -164,17 +163,15 @@ regression test inserts and reopens the actual
 | IC Auth | Installed stable-host upgrade and failed reopen | Issuer, live session, logout, checkpoint recovery and rollback |
 | IC Wasm Store | Installed versioned upload and reuse | Resume across a same-format upgrade, publish, read, delete and reopen |
 | IC Blob Storage | Installed standalone production canister | Caller replay, cleanup and recovery across upgrade |
-| Canic | Wasm type-check with DB store, both stable Auth features, Blob, Storage and sharding | Current Canic with its published Auth API, with Storage redirected to V1 |
+| Canic | Wasm type-check with DB store, both stable Auth features, Blob, Storage and sharding | Tested Canic checkout with its published Auth API and Storage redirected to V1 |
 | Toko application workspace | Wasm type-check of workspace libraries including all seven application canisters | Locked published dependency sources with their Storage dependency redirected to V1 |
 
 All substitutions and builds used disposable copies. The four installed tests
 exercise specific workflows. The Canic and Toko checks cover compilation.
 These checks do not exercise an in-place migration from previous storage.
 
-Coordinated adoption still matters. Canic's current session adapter needs the
-canister version argument with the working-tree Auth checkpoint API. Against
-the working-tree DB and Canic APIs, Toko still uses the earlier `get_many`
-terminal and sharding assignment signature. The locked-API Toko build passed.
-IC DB's native corruption-injection fixture still needs to reopen with a key
-codec matching the persisted `StoreKey` bound. Keep the production bound
-check when porting that fixture.
+In the working trees tested at the time, Canic's session adapter needed the
+canister version argument for the Auth checkpoint API. Toko still used the
+earlier `get_many` terminal and sharding assignment signature. The locked-API
+Toko build passed. IC DB's native corruption fixture needed a key codec matching
+the persisted `StoreKey` bound.

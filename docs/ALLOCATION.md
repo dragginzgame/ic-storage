@@ -52,8 +52,7 @@ writes a bounded `ICPDIR01` binary snapshot into an inactive reserved arena,
 then the root, and only then publishes its in-memory state. The active arena is
 never overwritten during preparation/publication. New arenas grow geometrically
 only when no inactive arena can hold the snapshot; all arenas remain excluded
-from application extents. Growth refusal
-preserves the committed state. Recovery never guesses a fallback root or resets
+from application extents. Growth refusal preserves the committed state. Recovery never guesses a fallback root or resets
 foreign/corrupt backing. Native partial writes can prevent reopening; Wasm traps
 use the host's rollback contract. Checksums are for accidental corruption.
 
@@ -66,14 +65,11 @@ counts and byte lengths, are unsigned 64-bit little-endian integers.
 Physical extents may be discontiguous; reads and writes translate logical pages
 through the allocation's extent list. Failed native commits can leave an
 abandoned tail, which subsequent allocations skip so stale metadata is never
-exposed as zeroed application pages. Inactive snapshot arenas are reused even after reopen; old inactive bytes are
-never treated as a fallback generation. Adjacent growth of the same allocation
+exposed as zeroed application pages. Inactive snapshot arenas are reused after
+reopen. Recovery uses the committed root to select the active snapshot. Adjacent growth of the same allocation
 coalesces extents. Application extents and abandoned tails are not reclaimed,
 and full snapshots are still encoded/written per directory mutation. Physical
 page budgets include all reserved arenas and abandoned tails.
 
-This manager is a storage-format and public-API hard cut. Use fresh/reset whole
-backing, rebuild hosts against `StorageConfig`, `AllocationGrants` and
-`allocation_id`, and update application admission for the owned collection
-formats. No legacy manager/ledger decoder remains. Publication and downstream
-adoption are separate actions.
+See [upgrade and format compatibility](DESIGN.md#upgrades-and-compatibility)
+for migration guidance.

@@ -1,26 +1,29 @@
 # Repository instructions
 
-This repository implements named stable-memory allocations, an owned Cell and an
-owned multi-entry B-tree in one `ic-storage` crate. The 25 November 2026 hard cut
-retains the merged allocation design and selects the independent Storage engines.
+Read [the Storage design](docs/DESIGN.md) before implementation. The product
+lives under `crates/ic-storage/`. Installed tests use the independent
+[`qualification/` workspace](qualification/README.md).
 
-Read `docs/DESIGN.md` before implementation. Keep 4,096 named allocations by
-default and canonical string keys bounded to 128 bytes. Preserve namespace grants,
-exclusive backing custody, non-cloneable allocation leases and refusal of unknown
-or corrupt data. Applications own schemas and explicitly authorize migrations.
+Preserve the default limit of 4,096 allocations, the 128-byte canonical key
+limit, namespace grants, exclusive backing custody, non-cloneable leases, and
+refusal of unknown or corrupt data. Applications own schemas and explicitly
+authorize migrations.
 Do not modify the legacy sibling repository or reset consumer storage.
 
-This repository adopts `TOKO-TOOLING.md` and its revision-bound references.
-The canonical exporter manages `vendor/toko-tooling/`. The
-[snapshot receipt](.toko-tooling.snapshot) records the installed version. Use Storage-owned Memory and Storable contracts. Keep `ic-stable-structures` out of product and normal canister dependency graphs.
-The qualification matrix may use the released crate as a dev-dependency. Stable-memory
-system calls continue through `ic-platform-runtime`.
+Follow [Toko Tooling](TOKO-TOOLING.md) and its revision-bound references. Use the
+canonical exporter to update `vendor/toko-tooling/` and the
+[snapshot receipt](.toko-tooling.snapshot).
 
-Keep Rust 1.100.0 as pinned compiler and support floor. Check for active Cargo,
-rustc and rustdoc processes before editing or compiling. Use focused, locked checks and leave Cargo network mode to the caller.
-Setup is explicit. Keep Rust library code under `crates/` and
-installed tests in the independent `qualification/` workspace. Use `foo/mod.rs`
-when a module has children. Preserve source notices and historical evidence.
+Use Storage-owned `Memory` and `Storable` contracts and route stable-memory
+system calls through `ic-platform-runtime`. Keep `ic-stable-structures` out of
+product and normal canister graphs. The qualification matrix may use it as a
+dev-dependency.
+
+Keep the compiler pin and support floor at Rust 1.100.0. Check for active
+Cargo, rustc and rustdoc processes before editing or compiling. Use focused,
+locked checks and inherit the caller's Cargo network mode. Run setup explicitly.
+Use `foo/mod.rs` for modules with children. Preserve source notices and
+historical evidence.
 
 Publish only `ic-storage` when explicitly requested.
 Do not commit, push, publish or deploy without the corresponding user request.

@@ -1,5 +1,8 @@
 # Cell and B-tree audit · 25 November 2026
 
+This report records the fixtures and results from the November audit. See the
+[qualification guide](README.md) for current commands.
+
 ## Expanded type and allocation-boundary matrix
 
 The expanded run covers 431 paired instruction comparisons, including all 203
@@ -82,7 +85,7 @@ Implementation evidence includes [record framing](../crates/ic-storage/src/adapt
 
 ## Contract and correctness matrix
 
-| Surface | Current Storage | Released upstream 0.7.2 | Evidence |
+| Surface | Storage candidate under test | Released upstream 0.7.2 | Evidence |
 |---|---|---|---|
 | Engine and backing | Degree-six B-tree, named allocations, single-owner lease. | Multi-entry B-tree on a supplied memory. | Both were given the same governed allocation implementation. No upstream MemoryManager was in the timed path. |
 | Creation and reopen | Map and Cell creation require empty memory. Explicit reset replaces contents. Load refuses foreign framing. | Map offers new, load and init. Cell offers new and init. Init can write defaults on foreign magic. | Current foreign-map and foreign-Cell native tests, constructor source review, same-engine reopen measured on each side. |
